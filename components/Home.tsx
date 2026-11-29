@@ -75,33 +75,32 @@ export function Home() {
           <h1 className="font-medium">Jacob Darvin</h1>
           <p className="text-sm text-muted-foreground">{t.role}</p>
         </div>
-      </header>
-
-      <div
-        role="group"
-        aria-label="Language"
-        className="relative -my-3 grid w-fit grid-cols-2 rounded-full border border-foreground p-0.5 text-xs font-medium"
-      >
-        <span
-          aria-hidden
-          className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-foreground transition-transform duration-300 ease-out ${
-            lang === "fr" ? "translate-x-full" : "translate-x-0"
-          }`}
-        />
-        {(["en", "fr"] as const).map((code) => (
-          <button
-            key={code}
-            type="button"
-            aria-pressed={lang === code}
-            onClick={() => setLang(code)}
-            className={`relative cursor-pointer rounded-full px-3 py-1 uppercase transition-colors duration-300 ${
-              lang === code ? "text-background" : "text-foreground"
+        <div
+          role="group"
+          aria-label="Language"
+          className="relative ml-auto grid w-fit grid-cols-2 rounded-full border border-foreground p-0.5 text-xs font-medium"
+        >
+          <span
+            aria-hidden
+            className={`absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-foreground transition-transform duration-300 ease-out ${
+              lang === "fr" ? "translate-x-full" : "translate-x-0"
             }`}
-          >
-            {code}
-          </button>
-        ))}
-      </div>
+          />
+          {(["en", "fr"] as const).map((code) => (
+            <button
+              key={code}
+              type="button"
+              aria-pressed={lang === code}
+              onClick={() => setLang(code)}
+              className={`relative cursor-pointer rounded-full px-3 py-1 uppercase transition-colors duration-300 ${
+                lang === code ? "text-background" : "text-foreground"
+              }`}
+            >
+              {code}
+            </button>
+          ))}
+        </div>
+      </header>
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm text-muted-foreground">{t.links}</h2>
