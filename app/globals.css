@@ -19,6 +19,12 @@
   --color-ring: var(--ring);
 
   --animate-glitch: glitch 0.4s steps(1, end) infinite;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
 
   @keyframes glitch {
     0%, 100% { box-shadow: none; outline: 0 solid transparent; }
