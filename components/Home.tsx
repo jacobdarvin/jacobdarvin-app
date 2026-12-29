@@ -159,7 +159,7 @@ export function Home() {
         nextLabel={t.next}
         projects={[
           {
-            name: "flashm8.com",
+            name: "flashm8",
             href: "https://flashm8.com",
             description: t.flashm8,
             screenshots: [
