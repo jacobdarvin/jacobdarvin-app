@@ -17,7 +17,7 @@ export default function LogError({
   return (
     <div className="mx-auto max-w-[65ch] px-4 py-24">
       <h1 className="font-serif text-4xl">Couldn&apos;t load the log</h1>
-      <p className="mt-3 mb-6 text-muted-foreground">
+      <p className="mt-3 mb-6">
         Something went wrong fetching posts.
       </p>
       <Button variant="outline" onClick={retry}>

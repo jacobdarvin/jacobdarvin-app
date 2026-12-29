@@ -5,11 +5,9 @@ import { CreditRoll } from "@/components/log/CreditRoll";
 import { MoreEntries } from "@/components/log/MoreEntries";
 import { VideoFrame } from "@/components/log/VideoFrame";
 import {
-  bodyStyle,
   excerpt,
   flatTitle,
   formatDate,
-  titleStyle,
   toISODate,
 } from "@/lib/log";
 import { renderMarkdown } from "@/lib/markdown";
@@ -79,21 +77,20 @@ export default async function LogPostPage({ params }: PageProps<"/log/[id]">) {
             }
           >
             <div className="mx-auto max-w-[65ch]">
-              <h1 className="font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] whitespace-pre-line" style={titleStyle(post)}>
+              <h1 className="font-serif text-[clamp(2.5rem,6vw,4.5rem)] leading-[0.95] tracking-[-0.02em] whitespace-pre-line">
                 {post.title}
               </h1>
-              <p className="mt-4 text-white/70">
+              <p className="mt-4">
                 <time dateTime={toISODate(post.created_at)}>
                   {formatDate(post.created_at)}
                 </time>
               </p>
               <div
                 className="prose md:prose-lg mt-10 max-w-none prose-invert prose-headings:font-serif prose-headings:font-normal"
-                style={bodyStyle(post)}
                 dangerouslySetInnerHTML={{ __html: html }}
               />
               {post.song_title && (
-                <p className="mt-16 flex items-center gap-2 text-white/70">
+                <p className="mt-16 flex items-center gap-2">
                   <IoMusicalNotes
                     aria-label="Song"
                     className="size-4 shrink-0"
@@ -103,12 +100,12 @@ export default async function LogPostPage({ params }: PageProps<"/log/[id]">) {
                       href={post.song_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-white underline underline-offset-4 hover:text-white/70"
+                      className="underline underline-offset-4 transition-opacity hover:opacity-70"
                     >
                       {post.song_title}
                     </a>
                   ) : (
-                    <span className="text-white">{post.song_title}</span>
+                    <span>{post.song_title}</span>
                   )}
                 </p>
               )}

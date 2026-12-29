@@ -89,7 +89,7 @@
 .log {
   color-scheme: dark;
   --background: oklch(0 0 0);
-  --foreground: oklch(0.97 0 0);
+  --foreground: oklch(1 0 0);
   --card: oklch(0.16 0 0);
   --muted: oklch(0.2 0 0);
   --muted-foreground: oklch(0.68 0 0);
@@ -100,4 +100,14 @@
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+}
+
+/* Entries are set in plain white, not the typography plugin's greys. */
+.log .prose {
+  --tw-prose-invert-body: #fff;
+  --tw-prose-invert-headings: #fff;
+  --tw-prose-invert-bold: #fff;
+  --tw-prose-invert-links: #fff;
+  --tw-prose-invert-bullets: #fff;
+  --tw-prose-invert-counters: #fff;
 }
