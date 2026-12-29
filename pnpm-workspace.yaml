@@ -2,3 +2,5 @@ allowBuilds:
   '@firebase/util': false
   protobufjs: false
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@typescript-eslint/scope-manager@8.78.0'

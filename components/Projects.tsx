@@ -1,16 +1,34 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+
+export type Screenshot = {
+  src: string;
+  alt: string;
+};
 
 export type Project = {
   name: string;
   href: string;
   description: string;
+  /** Phone-sized captures, 786 × 1704. */
+  screenshots: Screenshot[];
 };
 
 type ProjectsProps = {
   heading: string;
   cta: string;
+  screenshotsLabel: string;
+  previousLabel: string;
+  nextLabel: string;
   projects: Project[];
   /** Rendered below the project description (or the buttons when none is open). */
   children?: React.ReactNode;
@@ -19,7 +37,15 @@ type ProjectsProps = {
 const pill =
   "inline-flex cursor-pointer items-center rounded-full border border-foreground px-4 py-2 text-sm font-medium transition-colors";
 
-export function Projects({ heading, cta, projects, children }: ProjectsProps) {
+export function Projects({
+  heading,
+  cta,
+  screenshotsLabel,
+  previousLabel,
+  nextLabel,
+  projects,
+  children,
+}: ProjectsProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const project = projects.find((p) => p.name === selected);
 
@@ -49,12 +75,50 @@ export function Projects({ heading, cta, projects, children }: ProjectsProps) {
         })}
       </ul>
 
-      <div className="absolute inset-x-0 top-full mt-3 flex flex-col items-start gap-6">
+      <div className="absolute inset-x-0 top-full mt-3 flex flex-col items-start gap-6 pb-16">
         {project && (
           <div
-            key={`${project.name}-${project.description}`}
-            className="flex animate-fade-in flex-col items-start gap-3"
+            key={project.name}
+            className="flex w-full animate-fade-in flex-col items-start gap-3"
           >
+            <Carousel
+              aria-label={`${project.name}: ${screenshotsLabel}`}
+              opts={{
+                align: "start",
+                slidesToScroll: "auto",
+                breakpoints: {
+                  "(prefers-reduced-motion: reduce)": { duration: 0 },
+                },
+              }}
+              className="w-full"
+            >
+              <CarouselContent className="-ml-3">
+                {project.screenshots.map(({ src, alt }) => (
+                  <CarouselItem
+                    key={src}
+                    className="basis-1/2 pl-3 sm:basis-1/3"
+                  >
+                    <Image
+                      src={src}
+                      alt={alt}
+                      width={786}
+                      height={1704}
+                      sizes="(min-width: 640px) 216px, 50vw"
+                      className="h-auto w-full rounded-xl border"
+                    />
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious
+                aria-label={previousLabel}
+                className="left-2 size-9 disabled:opacity-0"
+              />
+              <CarouselNext
+                aria-label={nextLabel}
+                className="right-2 size-9 disabled:opacity-0"
+              />
+            </Carousel>
+
             <p className="text-sm text-muted-foreground">
               {project.description}
             </p>

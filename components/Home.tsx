@@ -19,6 +19,22 @@ const copy = {
     cta: "Go there ->",
     flashm8:
       "Flashcards made easy. A spaced-repetition study app built on active recall: answer from memory, flip, and rate how well you knew it. Review intervals grow as you learn, and decks stay short enough to finish.",
+    rerack:
+      "A gym log built for the phone. Follow a weekly program, log a set in one tap, and start from the weights you lifted last time. It's my own training log, so it sits behind a login for now.",
+    screenshots: "screenshots",
+    previous: "Previous screenshots",
+    next: "Next screenshots",
+    flashm8Home: "flashm8 home page with a sample flashcard",
+    flashm8Card: "A flashcard asking for the capital of Kenya",
+    flashm8Answer: "The flipped card, with four buttons to rate your recall",
+    flashm8Dashboard: "Dashboard with cards due today and upcoming reviews",
+    flashm8Decks: "List of flashcard decks",
+    rerackWorkout: "Logging the third set of a dumbbell bench press",
+    rerackToday: "The next workout and its four exercises",
+    rerackSession:
+      "A finished workout, with weight, reps and effort for each set",
+    rerackHistory: "List of past workouts",
+    rerackProgram: "The weekly program, day by day",
   },
   fr: {
     role: "Ingénierie @ Harmoney",
@@ -29,6 +45,25 @@ const copy = {
     cta: "Y aller ->",
     flashm8:
       "Les flashcards, en toute simplicité. Une application de révision espacée fondée sur le rappel actif : répondez de mémoire, retournez la carte et notez à quel point vous la connaissiez. Les intervalles s'allongent à mesure que vous apprenez, et les paquets restent assez courts pour être terminés.",
+    rerack:
+      "Un carnet de musculation pensé pour le téléphone. Suivez un programme hebdomadaire, notez une série d'un seul geste et repartez des charges de la dernière séance. C'est mon propre carnet d'entraînement, donc l'accès est protégé pour l'instant.",
+    screenshots: "captures d'écran",
+    previous: "Captures précédentes",
+    next: "Captures suivantes",
+    flashm8Home: "Page d'accueil de flashm8 avec un exemple de carte",
+    flashm8Card: "Une carte demandant la capitale du Kenya",
+    flashm8Answer:
+      "La carte retournée, avec quatre boutons pour noter sa réponse",
+    flashm8Dashboard:
+      "Tableau de bord avec les cartes du jour et les révisions à venir",
+    flashm8Decks: "Liste des paquets de cartes",
+    rerackWorkout:
+      "Saisie de la troisième série de développé couché aux haltères",
+    rerackToday: "La prochaine séance et ses quatre exercices",
+    rerackSession:
+      "Une séance terminée, avec charge, répétitions et effort par série",
+    rerackHistory: "Liste des séances passées",
+    rerackProgram: "Le programme hebdomadaire, jour par jour",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -119,11 +154,36 @@ export function Home() {
       <Projects
         heading={t.projects}
         cta={t.cta}
+        screenshotsLabel={t.screenshots}
+        previousLabel={t.previous}
+        nextLabel={t.next}
         projects={[
           {
             name: "flashm8.com",
             href: "https://flashm8.com",
             description: t.flashm8,
+            screenshots: [
+              { src: "/projects/flashm8/home.png", alt: t.flashm8Home },
+              { src: "/projects/flashm8/card.png", alt: t.flashm8Card },
+              { src: "/projects/flashm8/answer.png", alt: t.flashm8Answer },
+              {
+                src: "/projects/flashm8/dashboard.png",
+                alt: t.flashm8Dashboard,
+              },
+              { src: "/projects/flashm8/decks.png", alt: t.flashm8Decks },
+            ],
+          },
+          {
+            name: "Rerack",
+            href: "https://rerack-production.up.railway.app/",
+            description: t.rerack,
+            screenshots: [
+              { src: "/projects/rerack/workout.png", alt: t.rerackWorkout },
+              { src: "/projects/rerack/today.png", alt: t.rerackToday },
+              { src: "/projects/rerack/session.png", alt: t.rerackSession },
+              { src: "/projects/rerack/history.png", alt: t.rerackHistory },
+              { src: "/projects/rerack/program.png", alt: t.rerackProgram },
+            ],
           },
         ]}
       >
