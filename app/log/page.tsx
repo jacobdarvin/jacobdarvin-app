@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { MoreEntries } from "@/components/log/MoreEntries";
 import { VideoFrame } from "@/components/log/VideoFrame";
 import { formatDate, hasContent, toISODate } from "@/lib/log";
@@ -13,6 +14,8 @@ export const metadata: Metadata = {
 const frame = "mx-auto w-full max-w-[calc((100svh-6rem)*4/3)]";
 
 export default async function LogPage() {
+  // Railway's private network, and so the database, isn't there during builds.
+  await connection();
   const [latest, ...others] = await getPosts();
 
   return (

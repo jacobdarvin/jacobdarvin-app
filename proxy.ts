@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 export function proxy(request: NextRequest) {
-  const isSignedIn = request.cookies.has("auth-token");
+  const isSignedIn = request.cookies.has("log-session");
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/login") && isSignedIn) {

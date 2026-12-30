@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
 import { AuthorHeader } from "@/components/AuthorHeader";
 import { formatDate, toISODate } from "@/lib/log";
 import { getPosts } from "@/lib/posts";
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
 };
 
 export default async function EditPostsPage() {
+  // As on the log, the database isn't reachable during builds.
+  await connection();
   const posts = await getPosts();
 
   return (

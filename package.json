@@ -7,14 +7,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "login:new": "node scripts/new-login.mjs",
+    "migrate:firebase": "node --env-file=.env.local scripts/migrate-from-firebase.mjs"
   },
   "dependencies": {
+    "aws4fetch": "^1.0.20",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
-    "firebase-admin": "^14.7.0",
     "next": "^16.5.3",
+    "postgres": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-icons": "^5.7.0",
@@ -29,6 +32,7 @@
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
+    "firebase-admin": "^14.7.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   }

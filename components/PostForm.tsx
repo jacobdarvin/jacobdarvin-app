@@ -29,7 +29,7 @@ export function PostForm({ post }: { post?: Post }) {
   const unsave = (field: MediaField) =>
     setSaved((current) => ({ ...current, [field]: null }));
 
-  // Files go straight from the browser to Storage; the post only gets their paths.
+  // Files go straight from the browser to R2; the post only gets their paths.
   const [state, formAction, pending] = useActionState(
     async (prev: FormState, data: FormData): Promise<FormState> => {
       const files = Object.entries({ video, audio, image: cover }).filter(
