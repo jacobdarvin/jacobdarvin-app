@@ -21,6 +21,8 @@ const copy = {
       "Flashcards made easy. A spaced-repetition study app built on active recall: answer from memory, flip, and rate how well you knew it. Review intervals grow as you learn, and decks stay short enough to finish.",
     rerack:
       "A gym log built for the phone. Follow a weekly program, log a set in one tap, and start from the weights you lifted last time. It's my own training log, so it sits behind a login for now.",
+    frerack:
+      "A French study tracker for the TEF Canada. See the day's two study blocks, log one in a few seconds, and review past mistakes with spaced repetition. It works offline. It's my own study log, so it sits behind a login for now.",
     screenshots: "screenshots",
     previous: "Previous screenshots",
     next: "Next screenshots",
@@ -35,6 +37,11 @@ const copy = {
       "A finished workout, with weight, reps and effort for each set",
     rerackHistory: "List of past workouts",
     rerackProgram: "The weekly program, day by day",
+    frerackToday: "Today's two French study blocks, one of them done",
+    frerackReview: "A sentence to correct from memory",
+    frerackErrors: "List of past mistakes with their corrections",
+    frerackProgress: "Study hours per week against the goal",
+    frerackRoadmap: "The course roadmap up to the exam",
   },
   fr: {
     role: "Ingénierie @ Harmoney",
@@ -47,6 +54,8 @@ const copy = {
       "Les flashcards, en toute simplicité. Une application de révision espacée fondée sur le rappel actif : répondez de mémoire, retournez la carte et notez à quel point vous la connaissiez. Les intervalles s'allongent à mesure que vous apprenez, et les paquets restent assez courts pour être terminés.",
     rerack:
       "Un carnet de musculation pensé pour le téléphone. Suivez un programme hebdomadaire, notez une série d'un seul geste et repartez des charges de la dernière séance. C'est mon propre carnet d'entraînement, donc l'accès est protégé pour l'instant.",
+    frerack:
+      "Un carnet d'étude du français pour préparer le TEF Canada. Consultez les deux blocs du jour, notez une séance en quelques secondes et révisez vos erreurs grâce à la répétition espacée. L'application fonctionne hors ligne. C'est mon propre carnet d'étude, donc l'accès est protégé pour l'instant.",
     screenshots: "captures d'écran",
     previous: "Captures précédentes",
     next: "Captures suivantes",
@@ -64,6 +73,11 @@ const copy = {
       "Une séance terminée, avec charge, répétitions et effort par série",
     rerackHistory: "Liste des séances passées",
     rerackProgram: "Le programme hebdomadaire, jour par jour",
+    frerackToday: "Les deux blocs d'étude du jour, dont un terminé",
+    frerackReview: "Une phrase à corriger de mémoire",
+    frerackErrors: "Liste des erreurs passées avec leurs corrections",
+    frerackProgress: "Heures d'étude par semaine par rapport à l'objectif",
+    frerackRoadmap: "Le parcours des cours jusqu'à l'examen",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -183,6 +197,18 @@ export function Home() {
               { src: "/projects/rerack/session.png", alt: t.rerackSession },
               { src: "/projects/rerack/history.png", alt: t.rerackHistory },
               { src: "/projects/rerack/program.png", alt: t.rerackProgram },
+            ],
+          },
+          {
+            name: "Frerack",
+            href: "https://frerack-production.up.railway.app/",
+            description: t.frerack,
+            screenshots: [
+              { src: "/projects/frerack/today.png", alt: t.frerackToday },
+              { src: "/projects/frerack/review.png", alt: t.frerackReview },
+              { src: "/projects/frerack/errors.png", alt: t.frerackErrors },
+              { src: "/projects/frerack/progress.png", alt: t.frerackProgress },
+              { src: "/projects/frerack/roadmap.png", alt: t.frerackRoadmap },
             ],
           },
         ]}
