@@ -19,8 +19,9 @@ export type Project = {
   name: string;
   href: string;
   description: string;
-  /** Phone-sized captures, 786 × 1704. */
+  /** Phone-sized captures, 786 × 1704, or 2880 × 1800 when `desktop`. */
   screenshots: Screenshot[];
+  desktop?: boolean;
 };
 
 type ProjectsProps = {
@@ -96,14 +97,20 @@ export function Projects({
                 {project.screenshots.map(({ src, alt }) => (
                   <CarouselItem
                     key={src}
-                    className="basis-1/2 pl-3 sm:basis-1/3"
+                    className={
+                      project.desktop ? "pl-3" : "basis-1/2 pl-3 sm:basis-1/3"
+                    }
                   >
                     <Image
                       src={src}
                       alt={alt}
-                      width={786}
-                      height={1704}
-                      sizes="(min-width: 640px) 216px, 50vw"
+                      width={project.desktop ? 2880 : 786}
+                      height={project.desktop ? 1800 : 1704}
+                      sizes={
+                        project.desktop
+                          ? "(min-width: 672px) 624px, 100vw"
+                          : "(min-width: 640px) 216px, 50vw"
+                      }
                       className="h-auto w-full rounded-xl border"
                     />
                   </CarouselItem>

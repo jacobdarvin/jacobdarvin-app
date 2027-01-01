@@ -23,6 +23,8 @@ const copy = {
       "A gym log built for the phone. Follow a weekly program, log a set in one tap, and start from the weights you lifted last time. It's my own training log, so it sits behind a login for now.",
     frerack:
       "A French study tracker for the TEF Canada. See the day's two study blocks, log one in a few seconds, and review past mistakes with spaced repetition. It works offline. It's my own study log, so it sits behind a login for now.",
+    mixrr:
+      "A DJ mixer in your browser for blending house songs you already own. Two decks stay in sync while you cut the bass, loop, filter, echo and crossfade, with a keyboard, mouse or gamepad. Your songs never leave your device.",
     screenshots: "screenshots",
     previous: "Previous screenshots",
     next: "Next screenshots",
@@ -42,6 +44,10 @@ const copy = {
     frerackErrors: "List of past mistakes with their corrections",
     frerackProgress: "Study hours per week against the goal",
     frerackRoadmap: "The course roadmap up to the exam",
+    mixrrMixing: "Two songs playing in sync, with their waveforms lined up",
+    mixrrFade: "Crossfading to the second song",
+    mixrrLoop: "The second song looping four bars",
+    mixrrStart: "Two empty decks, waiting for songs",
   },
   fr: {
     role: "Ingénierie @ Harmoney",
@@ -56,6 +62,8 @@ const copy = {
       "Un carnet de musculation pensé pour le téléphone. Suivez un programme hebdomadaire, notez une série d'un seul geste et repartez des charges de la dernière séance. C'est mon propre carnet d'entraînement, donc l'accès est protégé pour l'instant.",
     frerack:
       "Un carnet d'étude du français pour préparer le TEF Canada. Consultez les deux blocs du jour, notez une séance en quelques secondes et révisez vos erreurs grâce à la répétition espacée. L'application fonctionne hors ligne. C'est mon propre carnet d'étude, donc l'accès est protégé pour l'instant.",
+    mixrr:
+      "Une table de mixage dans votre navigateur, pour enchaîner les morceaux house que vous avez déjà. Les deux platines restent synchronisées pendant que vous coupez les basses, créez des boucles, ajoutez un filtre ou un écho et passez d'un morceau à l'autre, au clavier, à la souris ou à la manette. Vos morceaux ne quittent jamais votre appareil.",
     screenshots: "captures d'écran",
     previous: "Captures précédentes",
     next: "Captures suivantes",
@@ -78,6 +86,10 @@ const copy = {
     frerackErrors: "Liste des erreurs passées avec leurs corrections",
     frerackProgress: "Heures d'étude par semaine par rapport à l'objectif",
     frerackRoadmap: "Le parcours des cours jusqu'à l'examen",
+    mixrrMixing: "Deux morceaux synchronisés, avec leurs formes d'onde alignées",
+    mixrrFade: "Fondu enchaîné vers le deuxième morceau",
+    mixrrLoop: "Le deuxième morceau en boucle sur quatre mesures",
+    mixrrStart: "Deux platines vides, en attente de morceaux",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
@@ -209,6 +221,18 @@ export function Home() {
               { src: "/projects/frerack/errors.png", alt: t.frerackErrors },
               { src: "/projects/frerack/progress.png", alt: t.frerackProgress },
               { src: "/projects/frerack/roadmap.png", alt: t.frerackRoadmap },
+            ],
+          },
+          {
+            name: "mixrr.",
+            href: "https://mixrr.up.railway.app/",
+            description: t.mixrr,
+            desktop: true,
+            screenshots: [
+              { src: "/projects/mixrr/mixing.png", alt: t.mixrrMixing },
+              { src: "/projects/mixrr/fade.png", alt: t.mixrrFade },
+              { src: "/projects/mixrr/loop.png", alt: t.mixrrLoop },
+              { src: "/projects/mixrr/start.png", alt: t.mixrrStart },
             ],
           },
         ]}
