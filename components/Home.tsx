@@ -17,14 +17,10 @@ const copy = {
     links: "Links",
     projects: "Projects",
     cta: "Go there ->",
-    flashm8:
-      "Flashcards made easy. A spaced-repetition study app built on active recall: answer from memory, flip, and rate how well you knew it. Review intervals grow as you learn, and decks stay short enough to finish.",
-    rerack:
-      "A gym log built for the phone. Follow a weekly program, log a set in one tap, and start from the weights you lifted last time. It's my own training log, so it sits behind a login for now.",
-    frerack:
-      "A French study tracker for the TEF Canada. See the day's two study blocks, log one in a few seconds, and review past mistakes with spaced repetition. It works offline. It's my own study log, so it sits behind a login for now.",
-    mixrr:
-      "A DJ mixer in your browser for blending house songs you already own. Two decks stay in sync while you cut the bass, loop, filter, echo and crossfade, with a keyboard, mouse or gamepad. Your songs never leave your device.",
+    flashm8: "It's a flashcard app.",
+    rerack: "My personal gym log.",
+    frerack: "A French study tracker for the TEF Canada.",
+    mixrr: "A DJ mixer on the browser for blending songs.",
     screenshots: "screenshots",
     previous: "Previous screenshots",
     next: "Next screenshots",
@@ -56,14 +52,10 @@ const copy = {
     links: "Liens",
     projects: "Projets",
     cta: "Y aller ->",
-    flashm8:
-      "Les flashcards, en toute simplicité. Une application de révision espacée fondée sur le rappel actif : répondez de mémoire, retournez la carte et notez à quel point vous la connaissiez. Les intervalles s'allongent à mesure que vous apprenez, et les paquets restent assez courts pour être terminés.",
-    rerack:
-      "Un carnet de musculation pensé pour le téléphone. Suivez un programme hebdomadaire, notez une série d'un seul geste et repartez des charges de la dernière séance. C'est mon propre carnet d'entraînement, donc l'accès est protégé pour l'instant.",
-    frerack:
-      "Un carnet d'étude du français pour préparer le TEF Canada. Consultez les deux blocs du jour, notez une séance en quelques secondes et révisez vos erreurs grâce à la répétition espacée. L'application fonctionne hors ligne. C'est mon propre carnet d'étude, donc l'accès est protégé pour l'instant.",
-    mixrr:
-      "Une table de mixage dans votre navigateur, pour enchaîner les morceaux house que vous avez déjà. Les deux platines restent synchronisées pendant que vous coupez les basses, créez des boucles, ajoutez un filtre ou un écho et passez d'un morceau à l'autre, au clavier, à la souris ou à la manette. Vos morceaux ne quittent jamais votre appareil.",
+    flashm8: "C'est une app pour les flashcards",
+    rerack: "Un carnet personnel du gym",
+    frerack: "Un carnet d'étude du français pour préparer le TEF Canada.",
+    mixrr: "Une table de mixage dans votre navigateur.",
     screenshots: "captures d'écran",
     previous: "Captures précédentes",
     next: "Captures suivantes",
@@ -86,7 +78,8 @@ const copy = {
     frerackErrors: "Liste des erreurs passées avec leurs corrections",
     frerackProgress: "Heures d'étude par semaine par rapport à l'objectif",
     frerackRoadmap: "Le parcours des cours jusqu'à l'examen",
-    mixrrMixing: "Deux morceaux synchronisés, avec leurs formes d'onde alignées",
+    mixrrMixing:
+      "Deux morceaux synchronisés, avec leurs formes d'onde alignées",
     mixrrFade: "Fondu enchaîné vers le deuxième morceau",
     mixrrLoop: "Le deuxième morceau en boucle sur quatre mesures",
     mixrrStart: "Deux platines vides, en attente de morceaux",
