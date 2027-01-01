@@ -38,6 +38,11 @@ type ProjectsProps = {
 const pill =
   "inline-flex cursor-pointer items-center rounded-full border border-foreground px-4 py-2 text-sm font-medium transition-colors";
 
+// Screenshots take the height the rest of the page leaves, so nothing scrolls.
+// shortcut: the rem values are the measured height of everything else, update them when adding links or projects.
+const shotHeight =
+  "[--shot:clamp(6rem,100dvh-34rem,27rem)] sm:[--shot:clamp(6rem,100dvh-29rem,27rem)]";
+
 export function Projects({
   heading,
   cta,
@@ -48,21 +53,26 @@ export function Projects({
   children,
 }: ProjectsProps) {
   const [selected, setSelected] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+  // Stays set after closing, so there is something to show while it shrinks.
   const project = projects.find((p) => p.name === selected);
 
   return (
-    <section className="relative flex flex-col gap-3">
+    <section className="flex flex-col gap-3">
       <h2 className="text-sm text-muted-foreground">{heading}</h2>
 
       <ul className="flex flex-wrap gap-2">
         {projects.map(({ name }) => {
-          const isSelected = name === selected;
+          const isSelected = open && name === selected;
           return (
             <li key={name}>
               <button
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSelected(isSelected ? null : name)}
+                onClick={() => {
+                  setSelected(name);
+                  setOpen(!isSelected);
+                }}
                 className={`${pill} ${
                   isSelected
                     ? "bg-foreground text-background outline-1 -outline-offset-4 outline-background"
@@ -76,11 +86,16 @@ export function Projects({
         })}
       </ul>
 
-      <div className="absolute inset-x-0 top-full mt-3 flex flex-col items-start gap-6 pb-16">
+      {/* Grows and shrinks, so the centered page glides along. */}
+      <div
+        className={`grid transition-[grid-template-rows,margin,opacity,visibility] duration-300 ease-out motion-reduce:transition-none ${
+          open ? "grid-rows-[1fr]" : "invisible -mt-3 grid-rows-[0fr] opacity-0"
+        }`}
+      >
         {project && (
           <div
             key={project.name}
-            className="flex w-full animate-fade-in flex-col items-start gap-3"
+            className="-m-1 flex min-h-0 min-w-0 animate-fade-in flex-col items-start gap-3 overflow-hidden p-1"
           >
             <Carousel
               aria-label={`${project.name}: ${screenshotsLabel}`}
@@ -91,27 +106,32 @@ export function Projects({
                   "(prefers-reduced-motion: reduce)": { duration: 0 },
                 },
               }}
-              className="w-full"
+              className={`w-full ${shotHeight} ${
+                project.desktop ? "max-w-[calc(var(--shot)*1.6)]" : ""
+              }`}
             >
               <CarouselContent className="-ml-3">
                 {project.screenshots.map(({ src, alt }) => (
                   <CarouselItem
                     key={src}
-                    className={
-                      project.desktop ? "pl-3" : "basis-1/2 pl-3 sm:basis-1/3"
-                    }
+                    className={project.desktop ? "pl-3" : "basis-auto pl-3"}
                   >
                     <Image
                       src={src}
                       alt={alt}
+                      loading="eager"
                       width={project.desktop ? 2880 : 786}
                       height={project.desktop ? 1800 : 1704}
                       sizes={
                         project.desktop
                           ? "(min-width: 672px) 624px, 100vw"
-                          : "(min-width: 640px) 216px, 50vw"
+                          : "200px"
                       }
-                      className="h-auto w-full rounded-xl border"
+                      className={`rounded-xl border ${
+                        project.desktop
+                          ? "h-auto w-full"
+                          : "h-(--shot) w-auto max-w-none"
+                      }`}
                     />
                   </CarouselItem>
                 ))}
@@ -126,22 +146,24 @@ export function Projects({
               />
             </Carousel>
 
-            <p className="text-sm text-muted-foreground">
-              {project.description}
-            </p>
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${pill} hover:bg-accent`}
-            >
-              {cta}
-            </a>
+            <div className="flex w-full items-center justify-between gap-3 sm:flex-col sm:items-start">
+              <p className="text-sm text-muted-foreground">
+                {project.description}
+              </p>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${pill} shrink-0 hover:bg-accent`}
+              >
+                {cta}
+              </a>
+            </div>
           </div>
         )}
-
-        {children}
       </div>
+
+      {children}
     </section>
   );
 }

@@ -115,7 +115,7 @@ export function Home() {
   ];
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-6 pt-16 pb-46">
+    <main className="mx-auto flex min-h-dvh max-w-2xl flex-col justify-center gap-6 px-6 py-6">
       <header className="flex items-center gap-4">
         <Image
           src="/moi_1.jpeg"
