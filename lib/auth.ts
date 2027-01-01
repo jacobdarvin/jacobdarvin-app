@@ -17,8 +17,8 @@ function env(name: string) {
   return value;
 }
 
-/** Whether these are the author's credentials. */
-export async function checkCredentials(email: string, password: string) {
+/** Whether this is the author's password. */
+export async function checkPassword(password: string) {
   const [salt, hash] = env("LOG_PASSWORD_HASH")
     .split(":")
     .map((part) => Buffer.from(part, "hex"));
@@ -26,13 +26,8 @@ export async function checkCredentials(email: string, password: string) {
     throw new Error("LOG_PASSWORD_HASH is malformed; run `pnpm login:new`");
   }
 
-  // Hashed whatever the email, so timing doesn't give away a right one.
   const attempt = (await promisify(scrypt)(password, salt, 64)) as Buffer;
-  const passwordMatches = timingSafeEqual(attempt, hash);
-  return (
-    passwordMatches &&
-    email.trim().toLowerCase() === env("LOG_AUTHOR_EMAIL").toLowerCase()
-  );
+  return timingSafeEqual(attempt, hash);
 }
 
 /** Covers the password hash too, so a new password ends every session. */

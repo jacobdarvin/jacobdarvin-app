@@ -2,7 +2,7 @@ export type Post = {
   id: string;
   title: string;
   content: string;
-  /** Cover still, used as the video's poster. */
+  /** The video's cover, or what's shown in its place if there is no video. */
   image: string | null;
   video?: string | null;
   /** Played alongside the video in place of its own sound on the post page. */

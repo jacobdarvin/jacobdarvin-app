@@ -19,8 +19,7 @@ Create `.env.local`:
 | `R2_ACCESS_KEY_ID`     | R2 API token with Object Read & Write on that bucket                   |
 | `R2_SECRET_ACCESS_KEY` | That token's secret                                                    |
 | `R2_PUBLIC_URL`        | The bucket's custom domain, e.g. `https://media.jacobdarvin.com`. Also needed at build time |
-| `LOG_AUTHOR_EMAIL`     | The email to sign in with at `/login`                                  |
-| `LOG_PASSWORD_HASH`    | The password's hash, from `pnpm login:new`                             |
+| `LOG_PASSWORD_HASH`    | Hash of the password for `/login`, from `pnpm login:new`               |
 | `SESSION_SECRET`       | Signs the session cookie, from `pnpm login:new`                        |
 
 The table is in `db/schema.sql`; apply it with `psql "$DATABASE_URL" -f db/schema.sql`.

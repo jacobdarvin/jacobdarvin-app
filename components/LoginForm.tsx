@@ -20,21 +20,6 @@ export function LoginForm() {
       )}
 
       <div className="space-y-2">
-        <label htmlFor="email" className="text-sm font-medium">
-          Email
-        </label>
-        <Input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          placeholder="my@email.com"
-          required
-          className="h-11 rounded-none bg-card"
-        />
-      </div>
-
-      <div className="space-y-2">
         <label htmlFor="password" className="text-sm font-medium">
           Password
         </label>

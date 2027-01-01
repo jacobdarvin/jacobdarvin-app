@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
+import { startTransition, useActionState, useRef, useState } from "react";
 import {
   createPost,
   prepareUploads,
@@ -26,6 +26,8 @@ export function PostForm({ post }: { post?: Post }) {
     audio: post?.audio ?? null,
     image: post?.image ?? null,
   });
+  const hasVideo = Boolean(video ?? saved.video);
+  const latestMedia = useRef<File | null>(null);
   const unsave = (field: MediaField) =>
     setSaved((current) => ({ ...current, [field]: null }));
 
@@ -78,12 +80,25 @@ export function PostForm({ post }: { post?: Post }) {
     {},
   );
 
-  const chooseVideo = async (file: File | null) => {
-    setVideo(file);
+  /** Takes a video, or an image that stands in for one and is its own cover. */
+  const chooseMedia = async (file: File | null) => {
+    latestMedia.current = file;
     unsave("video");
-    if (coverIsAuto) {
-      setCover(file && (await captureFrame(file)));
+    if (file?.type.startsWith("image/")) {
+      setVideo(null);
+      setCover(file);
       unsave("image");
+      // So a video chosen later replaces this image with its own cover.
+      setCoverIsAuto(true);
+      return;
+    }
+
+    setVideo(file);
+    if (coverIsAuto || !hasVideo) {
+      unsave("image");
+      const frame = file && (await captureFrame(file));
+      // Something else may have been chosen while the frame was captured.
+      if (latestMedia.current === file) setCover(frame);
     }
   };
 
@@ -108,18 +123,19 @@ export function PostForm({ post }: { post?: Post }) {
       )}
 
       <MediaDropzone
-        kind="video"
-        label="Video"
-        hint="MP4, WebM or MOV, shown in a 4:3 frame. Up to 100 MB."
-        file={video}
-        src={saved.video}
-        onChange={chooseVideo}
+        kind={hasVideo ? "video" : "image"}
+        accepts={["video", "image"]}
+        label="Video or image"
+        hint="Shown in a 4:3 frame. Videos can be MP4, WebM or MOV, up to 100 MB."
+        file={hasVideo ? video : cover}
+        src={hasVideo ? saved.video : saved.image}
+        onChange={chooseMedia}
       />
 
       <MediaDropzone
         kind="audio"
         label="Audio"
-        hint="MP3, M4A, WAV or OGG. Plays with the video on the post page; the log's featured entry keeps the video's own sound."
+        hint="MP3, M4A, WAV or OGG. Plays with the video or image on the post page; the log's featured entry keeps the video's own sound."
         file={audio}
         src={saved.audio}
         onChange={(file) => {
@@ -194,19 +210,21 @@ export function PostForm({ post }: { post?: Post }) {
         </p>
       </div>
 
-      <MediaDropzone
-        kind="image"
-        label="Cover"
-        hint="Taken from the video automatically. Shown before it loads."
-        file={cover}
-        src={saved.image}
-        onChange={(file) => {
-          setCover(file);
-          unsave("image");
-          setCoverIsAuto(false);
-        }}
-        className="max-w-xs"
-      />
+      {hasVideo && (
+        <MediaDropzone
+          kind="image"
+          label="Cover"
+          hint="Taken from the video automatically. Shown before it loads."
+          file={cover}
+          src={saved.image}
+          onChange={(file) => {
+            setCover(file);
+            unsave("image");
+            setCoverIsAuto(false);
+          }}
+          className="max-w-xs"
+        />
+      )}
 
       <Button
         type="submit"

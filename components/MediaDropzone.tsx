@@ -13,7 +13,10 @@ const nouns: Record<Kind, string> = {
 };
 
 type MediaDropzoneProps = {
+  /** What the chosen or saved file is. */
   kind: Kind;
+  /** What can be chosen; just `kind` by default. */
+  accepts?: Kind[];
   label: string;
   hint: string;
   file: File | null;
@@ -30,6 +33,7 @@ type MediaDropzoneProps = {
  */
 export function MediaDropzone({
   kind,
+  accepts = [kind],
   label,
   hint,
   file,
@@ -49,7 +53,9 @@ export function MediaDropzone({
   }, [blobUrl]);
 
   const accept = (candidate: File | undefined) => {
-    if (candidate?.type.startsWith(`${kind}/`)) onChange(candidate);
+    if (candidate && accepts.some((k) => candidate.type.startsWith(`${k}/`))) {
+      onChange(candidate);
+    }
   };
 
   return (
@@ -58,7 +64,7 @@ export function MediaDropzone({
       <input
         ref={inputRef}
         type="file"
-        accept={`${kind}/*`}
+        accept={accepts.map((k) => `${k}/*`).join(",")}
         className="sr-only"
         tabIndex={-1}
         onChange={(e) => {
@@ -83,7 +89,7 @@ export function MediaDropzone({
             // eslint-disable-next-line @next/next/no-img-element -- blob or saved preview
             <img
               src={url}
-              alt="Cover preview"
+              alt={`${label} preview`}
               className="aspect-4/3 w-full bg-card object-cover"
             />
           )}
@@ -131,7 +137,7 @@ export function MediaDropzone({
         >
           <FiUpload aria-hidden className="size-6 shrink-0" />
           <span className="text-sm font-medium">
-            Drop {nouns[kind]} here, or click to choose
+            Drop {accepts.map((k) => nouns[k]).join(" or ")} here, or click to choose
           </span>
           <span className="text-xs">{hint}</span>
         </button>

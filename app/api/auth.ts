@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import {
   AUTH_COOKIE,
   SESSION_LENGTH,
-  checkCredentials,
+  checkPassword,
   createSession,
 } from "@/lib/auth";
 import type { FormState } from "./posts";
@@ -14,10 +14,9 @@ export async function login(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
-  const email = String(formData.get("email") ?? "");
   const password = String(formData.get("password") ?? "");
-  if (!(await checkCredentials(email, password))) {
-    return { error: "Invalid email or password." };
+  if (!(await checkPassword(password))) {
+    return { error: "Wrong password." };
   }
 
   (await cookies()).set(AUTH_COOKIE, createSession(), {
